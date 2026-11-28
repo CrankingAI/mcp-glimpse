@@ -123,6 +123,8 @@ have a web frontend and a mobile app.
   ([edge](docs/edge.md)).
 - [frontend-mobile](rules/frontend-mobile.md) — React Native, shares the same
   `tokens.json`.
+- **Labs badge.** The `www` footer ends with the DevPartners Labs badge, copied
+  from agent-kit `docs/labs-badge/` (ADR-0011); keep it as-is.
 
 ## Cross-cutting concerns
 
