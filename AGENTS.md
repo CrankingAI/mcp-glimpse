@@ -127,7 +127,10 @@ have a web frontend and a mobile app.
   from agent-kit `docs/labs-badge/` (ADR-0011); keep it as-is. The footer also
   links "Terms" to <https://devpartners.com/labs-terms.html>, before the badge.
   The site shows DevPartners contact addresses (`hello@devpartners.com`,
-  `security@devpartners.com`), never a personal one.
+  `security@devpartners.com`), never a personal one. The footer's copyright
+  line reads `© <year> Development Partners Software LLC` (`SITE.owner` in
+  `apps/web/src/data/site.ts`, which the JSON-LD also uses); LICENSE keeps its
+  own copyright holder.
 
 ## Cross-cutting concerns
 

@@ -15,7 +15,7 @@ const websiteSchema = {
   url: SITE.url,
   description: SITE.description,
   inLanguage: SITE.lang,
-  publisher: { '@type': 'Organization', name: 'CrankingAI', url: SITE.url },
+  publisher: { '@type': 'Organization', name: SITE.owner.name, url: SITE.owner.url },
 };
 
 const softwareSchema = {
@@ -32,7 +32,7 @@ const softwareSchema = {
   license: 'https://opensource.org/licenses/MIT',
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  author: { '@type': 'Organization', name: 'CrankingAI', url: SITE.url },
+  author: { '@type': 'Organization', name: SITE.owner.name, url: SITE.owner.url },
   featureList: [
     'Introspect an agent context across all connected MCP servers',
     'Annotation coverage and shadow-write detection',
@@ -152,7 +152,9 @@ const capabilities: { name: string; who: string; glimpse: string; note: string }
         <a href="/learn/stateless-vs-stateful-transports">stateful session</a>;
         mcp-glimpse runs one.
       </p>
-      <div class="data-table-wrap">
+      <!-- Scrolls sideways on narrow screens, so it is a named, focusable
+           region that keyboard users can scroll (WCAG 2.1.1). -->
+      <div class="data-table-wrap" role="region" aria-label="Capability matrix table" tabindex="0">
         <table class="data">
           <thead>
             <tr>
@@ -264,9 +266,12 @@ const capabilities: { name: string; who: string; glimpse: string; note: string }
     gap: 1rem;
     margin: 1.5rem 0 1rem;
   }
-  @media (max-width: 720px) {
+  /* Three columns only once the endpoint URL fits in one; below that the
+     column widened the page (at 721-1023px it scrolled sideways). One
+     minmax(0, 1fr) column lets a long code line scroll in its own box. */
+  @media (max-width: 1023px) {
     .qs-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   .qs-step {

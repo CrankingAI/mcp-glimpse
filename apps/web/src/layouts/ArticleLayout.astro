@@ -36,7 +36,7 @@ const { Content } = await render(entry);
       datePublished: published,
       dateModified: modified,
       keywords: data.tags.join(', '),
-      author: { '@type': 'Organization', name: 'CrankingAI', url: SITE.url },
+      author: { '@type': 'Organization', name: SITE.owner.name, url: SITE.owner.url },
       publisher: {
         '@type': 'Organization',
         name: SITE.name,

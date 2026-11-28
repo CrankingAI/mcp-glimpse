@@ -16,6 +16,10 @@ export const SITE = {
   pypiPackage: 'mcp-glimpse',
   repo: 'https://github.com/CrankingAI/mcp-glimpse',
   contactEmail: 'hello@devpartners.com',
+  // Where vulnerability reports go; matches /.well-known/security.txt.
+  securityEmail: 'security@devpartners.com',
+  // Who owns and publishes the site: the footer copyright and JSON-LD.
+  owner: { name: 'Development Partners Software LLC', url: 'https://devpartners.com' },
   // A checked-in 1200x630 card. Kept generic so every page can reuse it.
   ogImage: '/og/og-default.png',
   ogImageAlt:

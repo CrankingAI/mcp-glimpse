@@ -15,7 +15,7 @@ const schema = {
   url: absUrl('/privacy'),
   dateModified: updated,
   isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
-  publisher: { '@type': 'Organization', name: 'CrankingAI', url: SITE.url },
+  publisher: { '@type': 'Organization', name: SITE.owner.name, url: SITE.owner.url },
 };
 ---
 <BaseLayout title="Privacy" description={description} path="/privacy" jsonld={[schema]}>
