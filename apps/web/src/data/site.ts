@@ -15,7 +15,7 @@ export const SITE = {
   primaryTool: 'introspect_mcp_context',
   pypiPackage: 'mcp-glimpse',
   repo: 'https://github.com/CrankingAI/mcp-glimpse',
-  contactEmail: 'codingoutloud@gmail.com',
+  contactEmail: 'hello@devpartners.com',
   // A checked-in 1200x630 card. Kept generic so every page can reuse it.
   ogImage: '/og/og-default.png',
   ogImageAlt:

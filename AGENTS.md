@@ -124,7 +124,10 @@ have a web frontend and a mobile app.
 - [frontend-mobile](rules/frontend-mobile.md) — React Native, shares the same
   `tokens.json`.
 - **Labs badge.** The `www` footer ends with the DevPartners Labs badge, copied
-  from agent-kit `docs/labs-badge/` (ADR-0011); keep it as-is.
+  from agent-kit `docs/labs-badge/` (ADR-0011); keep it as-is. The footer also
+  links "Terms" to <https://devpartners.com/labs-terms.html>, before the badge.
+  The site shows DevPartners contact addresses (`hello@devpartners.com`,
+  `security@devpartners.com`), never a personal one.
 
 ## Cross-cutting concerns
 
