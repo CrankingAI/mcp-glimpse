@@ -123,14 +123,18 @@ have a web frontend and a mobile app.
   ([edge](docs/edge.md)).
 - [frontend-mobile](rules/frontend-mobile.md) — React Native, shares the same
   `tokens.json`.
-- **Labs badge.** The `www` footer ends with the DevPartners Labs badge, copied
-  from agent-kit `docs/labs-badge/` (ADR-0011); keep it as-is. The footer also
-  links "Terms" to <https://devpartners.com/labs-terms.html>, before the badge.
-  The site shows DevPartners contact addresses (`hello@devpartners.com`,
-  `security@devpartners.com`), never a personal one. The footer's copyright
-  line reads `© <year> Development Partners Software LLC` (`SITE.owner` in
-  `apps/web/src/data/site.ts`, which the JSON-LD also uses); LICENSE keeps its
-  own copyright holder.
+- **Labs line.** The `www` footer ends with the DevPartners Labs line from
+  agent-kit `docs/labs-badge.md` (ADR-0011): one `devp-labs-line` element
+  holding `© 2026 Development Partners Software LLC · Terms` (Terms links
+  <https://devpartners.com/labs-terms.html>), then the Labs badge, copied
+  as-is from agent-kit `docs/labs-badge/`. Keep it the footer's last element,
+  keep the year fixed at 2026 (first publication, not computed), and give the
+  badge no CSS. The site's own footer content, including
+  "Open source (MIT) · hello@devpartners.com", stays above it. The site shows
+  DevPartners contact addresses (`hello@devpartners.com`,
+  `security@devpartners.com`), never a personal one. `SITE.owner` in
+  `apps/web/src/data/site.ts` feeds the JSON-LD author and publisher;
+  LICENSE keeps its own copyright holder.
 
 ## Cross-cutting concerns
 

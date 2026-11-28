@@ -433,6 +433,15 @@ const fullTitle = path === '/' ? title : `${title} — ${SITE.name}`;
         margin: 0;
         max-width: none;
       }
+      /* The Labs line (agent-kit docs/labs-badge.md): one row that wraps, the
+         badge centred against the words. The badge itself gets no CSS. */
+      .footer-legal .devp-labs-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+      }
 
       /* ── Reusable pieces ── */
       .btn {

@@ -1,6 +1,5 @@
 ---
 import { SITE } from '../data/site';
-const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap footer-inner">
@@ -17,7 +16,6 @@ const year = new Date().getFullYear();
         <li><a href="/">Home</a></li>
         <li><a href="/learn">Learn</a></li>
         <li><a href="/privacy">Privacy</a></li>
-        <li><a href="https://devpartners.com/labs-terms.html">Terms</a></li>
         <li><a href="/feed.xml">RSS feed</a></li>
       </ul>
     </nav>
@@ -33,11 +31,15 @@ const year = new Date().getFullYear();
   </div>
   <div class="wrap footer-legal">
     <p class="muted small">
-      © {year} {SITE.owner.name} · Open source (MIT) · <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+      Open source (MIT) · <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
     </p>
-    <!-- The DevPartners Labs badge: agent-kit docs/labs-badge.md (ADR-0011).
-         Copied as-is, with /devp-labs-badge-v2.svg; keep it, and don't restyle it. -->
-    <p>
+    <!-- The Labs line: agent-kit docs/labs-badge.md (ADR-0011). Keep it the
+         footer's last element; the year is fixed at first publication, and
+         the badge is copied as-is with /devp-labs-badge-v2.svg, unstyled. -->
+    <p class="devp-labs-line muted small">
+      <span>&copy; 2026 Development Partners Software LLC</span>
+      <span aria-hidden="true">&middot;</span>
+      <a href="https://devpartners.com/labs-terms.html">Terms</a>
       <a class="devp-labs-badge" href="https://devpartners.com/labs" data-devp-labs-badge="2"><img src="/devp-labs-badge-v2.svg" alt="A DevPartners Labs project" width="204" height="26"></a>
     </p>
   </div>
