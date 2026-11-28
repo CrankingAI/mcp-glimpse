@@ -130,7 +130,7 @@ have a web frontend and a mobile app.
   as-is from agent-kit `docs/labs-badge/`. Keep it the footer's last element,
   keep the year fixed at 2026 (first publication, not computed), and give the
   badge no CSS. The site's own footer content, including
-  "Open source (MIT) · hello@devpartners.com", stays above it. The site shows
+  "Open source (MIT) · `hello@devpartners.com`", stays above it. The site shows
   DevPartners contact addresses (`hello@devpartners.com`,
   `security@devpartners.com`), never a personal one. `SITE.owner` in
   `apps/web/src/data/site.ts` feeds the JSON-LD author and publisher;
