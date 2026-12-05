@@ -1,0 +1,104 @@
+name: deploy-web
+# Builds the www site (apps/web, static Astro) and deploys it to the Static Web
+# App swa-glimpse-prod on every push to main that touches it. The MCP server
+# (container app) still ships on tag push (deploy.yml); this is the website only.
+#
+# Identity: glimpse-github-oidc (Entra app, no secret), Contributor on
+# rg-glimpse-prod. Its federated credential for this workflow is scoped to the
+# `www-production` GitHub environment, which only main may deploy to. It reads
+# the SWA deployment token at run time; no deployment token is stored.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/**"
+      - "scripts/lib/check-current-page.py"
+      - ".github/workflows/deploy-web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SWA_CLI: "@azure/static-web-apps-cli@2.0.10"
+  SWA_SUBSCRIPTION: f906a716-7602-4c74-bb5b-f98fbc385b0c
+  SWA_RESOURCE_GROUP: rg-glimpse-prod
+  SWA_NAME: swa-glimpse-prod
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: apps/web
+        run: npm ci --no-audit --no-fund
+      - name: Build
+        working-directory: apps/web
+        run: npm run build
+      - name: Test the built site (aria-current on links to the current page)
+        working-directory: apps/web
+        run: npm test
+      - name: Stamp the commit
+        run: printf '%s\n' "$GITHUB_SHA" > apps/web/dist/version.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: apps/web/dist
+          retention-days: 3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: www-production
+    concurrency:
+      group: deploy-web-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Warm the SWA CLI before the token exists
+        run: npx --yes "$SWA_CLI" --version
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Upload to production
+        run: |
+          token="$(az staticwebapp secrets list --subscription "$SWA_SUBSCRIPTION" \
+            --resource-group "$SWA_RESOURCE_GROUP" --name "$SWA_NAME" \
+            --query properties.apiKey --output tsv --only-show-errors)"
+          [ -n "$token" ] || { echo "empty deployment token"; exit 1; }
+          echo "::add-mask::$token"
+          # The token reaches the CLI through its environment, not argv.
+          SWA_CLI_DEPLOYMENT_TOKEN="$token" npx --yes "$SWA_CLI" deploy dist \
+            --env production --no-use-keychain
+      - name: Smoke test (each host serves this commit)
+        run: |
+          default_host="$(az staticwebapp show --subscription "$SWA_SUBSCRIPTION" \
+            --resource-group "$SWA_RESOURCE_GROUP" --name "$SWA_NAME" \
+            --query defaultHostname --output tsv --only-show-errors)"
+          for host in "$default_host" www.mcpglimpse.com; do
+            got=""
+            for _ in $(seq 1 30); do
+              # A query string per try, so no edge cache answers for the old file.
+              got="$(curl -fsS "https://$host/version.txt?v=$GITHUB_SHA-$RANDOM" || true)"
+              [ "$got" = "$GITHUB_SHA" ] && break
+              sleep 5
+            done
+            echo "$host serves ${got:-nothing} (expected $GITHUB_SHA)"
+            [ "$got" = "$GITHUB_SHA" ]
+            curl -fsS -o /dev/null "https://$host/learn/"
+          done

@@ -114,6 +114,23 @@ the **aca-deploy-verification** skill. It answers "did this actually deploy?" an
   [site-conventions](site-conventions.md).
 - TLS certs are platform-managed (auto-renew); no cert material in the repo.
 
+## The www site deploys on push to main
+
+`www.mcpglimpse.com` is the static Astro site in `apps/web`, served by the
+Static Web App `swa-glimpse-prod` (`rg-glimpse-prod`). A push to `main`
+that touches `apps/web/` runs `.github/workflows/deploy-web.yml`: it builds
+the site, runs `npm test` (the `aria-current` check over `dist/`), stamps
+`version.txt` with the commit, uploads to production, and passes only when
+both the default hostname and `www.mcpglimpse.com` serve that commit. Run
+it by hand with `gh workflow run deploy-web.yml`.
+
+It signs in as `glimpse-github-oidc` through the federated credential
+`github-www-production` (subject
+`repo:CrankingAI/mcp-glimpse:environment:www-production`). The
+`www-production` GitHub environment allows only `main`. The deployment
+token is read at run time with `az staticwebapp secrets list`; none is
+stored. The MCP server keeps shipping on tag push (`deploy.yml`).
+
 ## Preflight before any deploy
 
 Run `./scripts/preflight.sh` at the **start** of any deploy/seed/domain-bind
