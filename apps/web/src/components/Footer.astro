@@ -1,5 +1,9 @@
 ---
 import { SITE } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+// The link to this page stays a link, marked as the current page
+// (agent-kit docs/accessibility-patterns.md).
+const here = (href: string) => (path === href ? 'page' : undefined);
 ---
 <footer class="site-footer">
   <div class="wrap footer-inner">
@@ -13,9 +17,9 @@ import { SITE } from '../data/site';
     <nav class="footer-col" aria-label="Footer">
       <p class="eyebrow">Explore</p>
       <ul class="footer-list">
-        <li><a href="/">Home</a></li>
-        <li><a href="/learn">Learn</a></li>
-        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/" aria-current={here('/')}>Home</a></li>
+        <li><a href="/learn" aria-current={here('/learn')}>Learn</a></li>
+        <li><a href="/privacy" aria-current={here('/privacy')}>Privacy</a></li>
         <li><a href="/feed.xml">RSS feed</a></li>
       </ul>
     </nav>

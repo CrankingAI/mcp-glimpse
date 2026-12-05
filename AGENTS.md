@@ -135,6 +135,14 @@ have a web frontend and a mobile app.
   `security@devpartners.com`), never a personal one. `SITE.owner` in
   `apps/web/src/data/site.ts` feeds the JSON-LD author and publisher;
   LICENSE keeps its own copyright holder.
+- **The page you are on.** Its links stay links, marked
+  `aria-current="page"` on that exact page only: brand, header nav and
+  footer Explore list (agent-kit `docs/accessibility-patterns.md`). On a
+  page inside a section (`/learn/<slug>`) the section's nav link gets
+  `aria-current="true"`, never `"page"`. Style from the attribute, not a
+  class. `apps/web`'s `test` script runs
+  `scripts/lib/check-current-page.py` (copied from agent-kit; change it
+  there first) over `dist/` after the build.
 
 ## Cross-cutting concerns
 
